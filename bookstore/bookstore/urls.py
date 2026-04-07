@@ -24,3 +24,5 @@ urlpatterns = [
     path('contactus/', include('contactus.urls')),
     path('aboutus/', include('aboutus.urls')),
 ]
+
+handler404 = "books.views.custom_404"

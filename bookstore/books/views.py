@@ -14,3 +14,7 @@ def book_detail(request, id):
     if book is None:
         raise Http404("Book not found.")
     return render(request, "books/show.html", {"book": book})
+
+
+def custom_404(request, exception):
+    return render(request, "404.html", status=404)
