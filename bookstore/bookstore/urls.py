@@ -16,8 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import RedirectView
 
 urlpatterns = [
+    path('', RedirectView.as_view(pattern_name='books:index', permanent=False), name='home'),
     path('admin/', admin.site.urls),
     path('books/', include('books.urls')),
     path('authors/', include('authors.urls')),
