@@ -1,0 +1,23 @@
+{% extends "books/base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'books:index' %}" class="mb-6 inline-block rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100">
+    Back to books
+</a>
+
+<article class="grid gap-6 md:grid-cols-2">
+    <img src="{{ book.image }}" alt="{{ book.title }}" class="h-72 w-full rounded-2xl object-cover shadow-sm">
+
+    <div>
+        <h2 class="text-3xl font-bold text-slate-900">{{ book.title }}</h2>
+        <p class="mt-4 text-slate-600">{{ book.brief }}</p>
+
+        <div class="mt-6 space-y-2 text-slate-700">
+            <p><span class="font-semibold">Pages:</span> {{ book.no_of_page }}</p>
+            <p><span class="font-semibold">Price:</span> ${{ book.price }}</p>
+        </div>
+    </div>
+</article>
+{% endblock %}

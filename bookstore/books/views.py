@@ -13,4 +13,4 @@ def book_detail(request, id):
     book = get_book_by_id(id)
     if book is None:
         raise Http404("Book not found.")
-    return render(request, "books/detail.html", {"book": book})
+    return render(request, "books/show.html", {"book": book})
