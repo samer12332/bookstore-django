@@ -1,3 +1,8 @@
 cd "d:\ITI_open_source_development\Python\Day 5\bookstore"
 .\venv\Scripts\python.exe manage.py collectstatic --noinput
 .\venv\Scripts\python.exe manage.py runserver --insecure
+
+
+
+#Normally
+python manage.py runserver
