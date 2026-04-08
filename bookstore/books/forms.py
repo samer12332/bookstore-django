@@ -5,6 +5,12 @@ from .models import Book
 
 
 class BookForm(forms.Form):
+    def __init__(self, *args, **kwargs):
+        self.book_instance = kwargs.pop("book_instance", None)
+        require_image = kwargs.pop("require_image", True)
+        super().__init__(*args, **kwargs)
+        self.fields["image"].required = require_image
+
     title = forms.CharField(
         max_length=255,
         required=True,
@@ -39,7 +45,11 @@ class BookForm(forms.Form):
     def clean_title(self):
         title = self.cleaned_data["title"]
 
-        if Book.objects.filter(title=title).exists():
+        existing_book = Book.objects.filter(title=title)
+        if self.book_instance is not None:
+            existing_book = existing_book.exclude(id=self.book_instance.id)
+
+        if existing_book.exists():
             raise forms.ValidationError("A book with this title already exists.")
 
         return title

@@ -37,7 +37,40 @@ def book_add(request):
 
 
 def book_edit(request, id):
-    return HttpResponse(f"Edit book page: {id}")
+    book = get_object_or_404(Book, id=id)
+
+    if request.method == "POST":
+        form = BookForm(
+            request.POST,
+            request.FILES,
+            book_instance=book,
+            require_image=False,
+        )
+        if form.is_valid():
+            book.title = form.cleaned_data["title"]
+            book.brief = form.cleaned_data["brief"]
+            book.no_of_page = form.cleaned_data["no_of_page"]
+            book.price = form.cleaned_data["price"]
+
+            new_image = form.cleaned_data.get("image")
+            if new_image:
+                book.image = new_image
+
+            book.save()
+            return redirect("books:book_detail", id=book.id)
+    else:
+        form = BookForm(
+            initial={
+                "title": book.title,
+                "brief": book.brief,
+                "no_of_page": book.no_of_page,
+                "price": book.price,
+            },
+            book_instance=book,
+            require_image=False,
+        )
+
+    return render(request, "books/edit.html", {"form": form, "book": book})
 
 
 def book_delete(request, id):
