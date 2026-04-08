@@ -16,13 +16,16 @@
         <p class="text-base font-semibold text-slate-900">{{ book.id }}</p>
     </div>
 
-    <form method="post" class="mt-6 flex items-center gap-3">
+    <form method="post" class="mt-6 flex flex-wrap items-center gap-3">
         {% csrf_token %}
         <button type="submit" class="inline-flex items-center justify-center rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700">
             Yes, Delete
         </button>
         <a href="{% url 'books:book_detail' book.id %}" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
             Cancel
+        </a>
+        <a href="{% url 'books:book_list' %}" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
+            Back to list
         </a>
     </form>
 </section>

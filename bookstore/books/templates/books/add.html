@@ -25,7 +25,14 @@
 
         <div>
             <label for="{{ form.title.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">Title</label>
-            {{ form.title.as_widget(attrs={'class': 'w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30', 'placeholder': 'Book title'}) }}
+            <input
+                type="text"
+                name="title"
+                id="{{ form.title.id_for_label }}"
+                value="{{ form.title.value|default_if_none:'' }}"
+                placeholder="Book title"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
+            >
             {% if form.title.errors %}
                 <p class="mt-1 text-sm text-red-600">{{ form.title.errors.0 }}</p>
             {% endif %}
@@ -33,7 +40,13 @@
 
         <div>
             <label for="{{ form.brief.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">Brief</label>
-            {{ form.brief.as_widget(attrs={'class': 'w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30', 'rows': '4', 'placeholder': 'Short description'}) }}
+            <textarea
+                name="brief"
+                id="{{ form.brief.id_for_label }}"
+                rows="4"
+                placeholder="Short description"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
+            >{{ form.brief.value|default_if_none:'' }}</textarea>
             {% if form.brief.errors %}
                 <p class="mt-1 text-sm text-red-600">{{ form.brief.errors.0 }}</p>
             {% endif %}
@@ -41,7 +54,12 @@
 
         <div>
             <label for="{{ form.image.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">Image</label>
-            {{ form.image.as_widget(attrs={'class': 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-sky-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-sky-800 hover:file:bg-sky-200'}) }}
+            <input
+                type="file"
+                name="image"
+                id="{{ form.image.id_for_label }}"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-sky-100 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-sky-800 hover:file:bg-sky-200"
+            >
             {% if form.image.errors %}
                 <p class="mt-1 text-sm text-red-600">{{ form.image.errors.0 }}</p>
             {% endif %}
@@ -50,7 +68,15 @@
         <div class="grid gap-5 sm:grid-cols-2">
             <div>
                 <label for="{{ form.no_of_page.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">Pages</label>
-                {{ form.no_of_page.as_widget(attrs={'class': 'w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30', 'placeholder': 'Number of pages', 'min': '1'}) }}
+                <input
+                    type="number"
+                    name="no_of_page"
+                    id="{{ form.no_of_page.id_for_label }}"
+                    value="{{ form.no_of_page.value|default_if_none:'' }}"
+                    min="1"
+                    placeholder="Number of pages"
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
+                >
                 {% if form.no_of_page.errors %}
                     <p class="mt-1 text-sm text-red-600">{{ form.no_of_page.errors.0 }}</p>
                 {% endif %}
@@ -58,7 +84,16 @@
 
             <div>
                 <label for="{{ form.price.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">Price</label>
-                {{ form.price.as_widget(attrs={'class': 'w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30', 'placeholder': 'Price', 'min': '0.01', 'step': '0.01'}) }}
+                <input
+                    type="number"
+                    name="price"
+                    id="{{ form.price.id_for_label }}"
+                    value="{{ form.price.value|default_if_none:'' }}"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Price"
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
+                >
                 {% if form.price.errors %}
                     <p class="mt-1 text-sm text-red-600">{{ form.price.errors.0 }}</p>
                 {% endif %}
