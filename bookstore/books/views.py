@@ -1,5 +1,6 @@
 from django.http import HttpResponse
 from django.core.files.storage import default_storage
+from django.db import IntegrityError
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.shortcuts import render
@@ -29,8 +30,11 @@ def book_add(request):
                 no_of_page=form.cleaned_data["no_of_page"],
                 price=form.cleaned_data["price"],
             )
-            book.save()
-            return redirect("books:book_detail", id=book.id)
+            try:
+                book.save()
+                return redirect("books:book_detail", id=book.id)
+            except IntegrityError:
+                form.add_error("title", "A book with this title already exists.")
     else:
         form = BookForm()
 
@@ -59,7 +63,11 @@ def book_edit(request, id):
             if new_image:
                 book.image = new_image
 
-            book.save()
+            try:
+                book.save()
+            except IntegrityError:
+                form.add_error("title", "A book with this title already exists.")
+                return render(request, "books/edit.html", {"form": form, "book": book})
 
             if new_image and old_image_name and old_image_name != book.image.name:
                 if default_storage.exists(old_image_name):

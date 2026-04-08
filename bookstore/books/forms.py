@@ -45,7 +45,7 @@ class BookForm(forms.Form):
     def clean_title(self):
         title = self.cleaned_data["title"]
 
-        existing_book = Book.objects.filter(title=title)
+        existing_book = Book.objects.filter(title__iexact=title)
         if self.book_instance is not None:
             existing_book = existing_book.exclude(id=self.book_instance.id)
 
