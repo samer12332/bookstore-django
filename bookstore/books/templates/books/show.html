@@ -22,6 +22,7 @@
     <div>
         <p class="text-sm font-medium uppercase tracking-wide text-sky-700">Book Details</p>
         <h2 class="mt-2 text-3xl font-bold leading-tight tracking-tight text-slate-900">{{ book.title }}</h2>
+        <p class="mt-2 text-sm text-slate-500">Book ID: {{ book.id }}</p>
         <p class="mt-4 text-base leading-relaxed text-slate-600">{{ book.brief }}</p>
 
         <div class="mt-7 grid gap-3 text-slate-700 sm:grid-cols-2">
@@ -32,6 +33,14 @@
             <div class="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3">
                 <p class="text-xs font-semibold uppercase tracking-wide text-sky-700">Price</p>
                 <p class="mt-1 text-lg font-bold text-sky-800">${{ book.price }}</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Created At</p>
+                <p class="mt-1 text-sm font-semibold text-slate-900">{{ book.created_at|date:"Y-m-d H:i" }}</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Updated At</p>
+                <p class="mt-1 text-sm font-semibold text-slate-900">{{ book.updated_at|date:"Y-m-d H:i" }}</p>
             </div>
         </div>
     </div>
