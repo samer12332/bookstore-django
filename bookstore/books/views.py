@@ -1,4 +1,3 @@
-from django.http import HttpResponse
 from django.core.files.storage import default_storage
 from django.db import IntegrityError
 from django.shortcuts import get_object_or_404
