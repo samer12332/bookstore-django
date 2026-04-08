@@ -5,30 +5,41 @@ from .models import Book
 
 
 class BookForm(forms.Form):
-    title = forms.CharField(max_length=255, required=True)
-    brief = forms.CharField(widget=forms.Textarea, required=True)
-    image = forms.ImageField(required=True)
+    title = forms.CharField(
+        max_length=255,
+        required=True,
+        error_messages={"required": "Title is required."},
+    )
+
+    brief = forms.CharField(
+        widget=forms.Textarea,
+        required=True,
+        error_messages={"required": "Brief is required."},
+    )
+
+    image = forms.ImageField(
+        required=True,
+        error_messages={"required": "Please upload a book image."},
+    )
+
     no_of_page = forms.IntegerField(
         required=True,
         validators=[MinValueValidator(1)],
+        error_messages={"required": "Number of pages is required."},
     )
+
     price = forms.DecimalField(
         required=True,
         max_digits=10,
         decimal_places=2,
         validators=[MinValueValidator(0.01)],
+        error_messages={"required": "Price is required."},
     )
 
     def clean_title(self):
         title = self.cleaned_data["title"]
-        if not title:
-            raise forms.ValidationError("Title cannot be empty.")
+
         if Book.objects.filter(title=title).exists():
             raise forms.ValidationError("A book with this title already exists.")
-        return title
 
-    def clean_brief(self):
-        brief = self.cleaned_data["brief"]
-        if not brief:
-            raise forms.ValidationError("Brief cannot be empty.")
-        return brief
+        return title
