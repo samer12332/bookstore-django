@@ -1,19 +1,17 @@
-from django.http import Http404
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
 from django.shortcuts import render
 
-from .data import get_all_books, get_book_by_id
+from .models import Book
 
 
 def book_list(request):
-    books = get_all_books()
+    books = Book.objects.all().order_by("-created_at")
     return render(request, "books/index.html", {"books": books})
 
 
 def book_detail(request, id):
-    book = get_book_by_id(id)
-    if book is None:
-        raise Http404("Book not found.")
+    book = get_object_or_404(Book, id=id)
     return render(request, "books/show.html", {"book": book})
 
 
