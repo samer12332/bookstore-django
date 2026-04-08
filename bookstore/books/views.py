@@ -74,7 +74,13 @@ def book_edit(request, id):
 
 
 def book_delete(request, id):
-    return HttpResponse(f"Delete book page: {id}")
+    book = get_object_or_404(Book, id=id)
+
+    if request.method == "POST":
+        book.delete()
+        return redirect("books:book_list")
+
+    return render(request, "books/delete.html", {"book": book})
 
 
 def custom_404(request, exception):
