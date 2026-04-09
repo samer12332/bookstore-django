@@ -32,7 +32,7 @@
                 {% with current_ns=request.resolver_match.namespace %}
                     <div class="hidden items-center gap-2 md:flex">
                         <a href="{% url 'books:book_list' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition hover:-translate-y-0.5 {% if current_ns == 'books' %}bg-sky-100 text-sky-800 shadow-sm{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">Books</a>
-                        <a href="{% url 'authors:index' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition hover:-translate-y-0.5 {% if current_ns == 'authors' %}bg-sky-100 text-sky-800 shadow-sm{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">Authors</a>
+                        <a href="{% url 'authors:author_list' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition hover:-translate-y-0.5 {% if current_ns == 'authors' %}bg-sky-100 text-sky-800 shadow-sm{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">Authors</a>
                         <a href="{% url 'contactus:index' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition hover:-translate-y-0.5 {% if current_ns == 'contactus' %}bg-sky-100 text-sky-800 shadow-sm{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">Contact Us</a>
                         <a href="{% url 'aboutus:index' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition hover:-translate-y-0.5 {% if current_ns == 'aboutus' %}bg-sky-100 text-sky-800 shadow-sm{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">About Us</a>
                     </div>
@@ -43,7 +43,7 @@
                 {% with current_ns=request.resolver_match.namespace %}
                     <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
                         <a href="{% url 'books:book_list' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition {% if current_ns == 'books' %}bg-sky-100 text-sky-800{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">Books</a>
-                        <a href="{% url 'authors:index' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition {% if current_ns == 'authors' %}bg-sky-100 text-sky-800{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">Authors</a>
+                        <a href="{% url 'authors:author_list' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition {% if current_ns == 'authors' %}bg-sky-100 text-sky-800{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">Authors</a>
                         <a href="{% url 'contactus:index' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition {% if current_ns == 'contactus' %}bg-sky-100 text-sky-800{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">Contact Us</a>
                         <a href="{% url 'aboutus:index' %}" class="rounded-xl px-3 py-2 text-sm font-medium transition {% if current_ns == 'aboutus' %}bg-sky-100 text-sky-800{% else %}text-slate-700 hover:bg-sky-50 hover:text-sky-700{% endif %}">About Us</a>
                     </div>
