@@ -6,6 +6,7 @@ class Book(models.Model):
     title = models.CharField(max_length=255, unique=True, blank=False)
     brief = models.TextField(blank=False)
     image = models.ImageField(upload_to="books/", blank=False)
+    authors = models.ManyToManyField("authors.Author", related_name="books", blank=True)
     no_of_page = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     price = models.DecimalField(
         max_digits=10,
