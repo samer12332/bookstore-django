@@ -5,7 +5,7 @@ app_name = "authors"
 
 urlpatterns = [
     path("", views.AuthorListView.as_view(), name="author_list"),
-    path("<int:id>/", views.index, name="author_detail"),
+    path("<int:id>/", views.AuthorDetailView.as_view(), name="author_detail"),
     path("add/", views.index, name="author_create"),
     path("<int:id>/edit/", views.index, name="author_update"),
     path("<int:id>/delete/", views.index, name="author_delete"),

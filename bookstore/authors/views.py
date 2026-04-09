@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.http import HttpResponseRedirect
 from django.views import View
@@ -15,6 +15,17 @@ class AuthorListView(View):
     def get(self, request):
         authors = self.get_queryset()
         return render(request, self.template_name, {"authors": authors})
+
+
+class AuthorDetailView(View):
+    template_name = "authors/show.html"
+
+    def get_queryset(self):
+        return Author.objects.prefetch_related("books")
+
+    def get(self, request, id):
+        author = get_object_or_404(self.get_queryset(), id=id)
+        return render(request, self.template_name, {"author": author})
 
 
 def index(request, id=None):
