@@ -14,15 +14,30 @@ class AuthorForm(forms.ModelForm):
             "gender": "Gender",
         }
         widgets = {
-            "name": forms.TextInput(attrs={"placeholder": "Enter author name"}),
-            "email": forms.EmailInput(attrs={"placeholder": "Enter email address"}),
+            "name": forms.TextInput(
+                attrs={
+                    "placeholder": "Enter author name",
+                    "class": "w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30",
+                }
+            ),
+            "email": forms.EmailInput(
+                attrs={
+                    "placeholder": "Enter email address",
+                    "class": "w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30",
+                }
+            ),
             "bio": forms.Textarea(
                 attrs={
                     "rows": 4,
                     "placeholder": "Write a short author bio",
+                    "class": "w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30",
                 }
             ),
-            "gender": forms.Select(),
+            "gender": forms.Select(
+                attrs={
+                    "class": "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30",
+                }
+            ),
         }
         error_messages = {
             "name": {

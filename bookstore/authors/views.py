@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.http import HttpResponseRedirect
 from django.views import View
 
+from .forms import AuthorForm
 from .models import Author
 
 
@@ -26,6 +27,21 @@ class AuthorDetailView(View):
     def get(self, request, id):
         author = get_object_or_404(self.get_queryset(), id=id)
         return render(request, self.template_name, {"author": author})
+
+
+class AuthorCreateView(View):
+    template_name = "authors/add.html"
+
+    def get(self, request):
+        form = AuthorForm()
+        return render(request, self.template_name, {"form": form})
+
+    def post(self, request):
+        form = AuthorForm(request.POST)
+        if form.is_valid():
+            author = form.save()
+            return HttpResponseRedirect(reverse("authors:author_detail", args=[author.id]))
+        return render(request, self.template_name, {"form": form})
 
 
 def index(request, id=None):
