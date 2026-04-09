@@ -58,5 +58,21 @@ class AuthorUpdateView(View):
         return render(request, self.template_name, {"form": form, "author": author})
 
 
+class AuthorDeleteView(View):
+    template_name = "authors/delete.html"
+
+    def get_author(self, id):
+        return get_object_or_404(Author, id=id)
+
+    def get(self, request, id):
+        author = self.get_author(id)
+        return render(request, self.template_name, {"author": author})
+
+    def post(self, request, id):
+        author = self.get_author(id)
+        author.delete()
+        return HttpResponseRedirect(reverse("authors:author_list"))
+
+
 def index(request, id=None):
     return HttpResponseRedirect(reverse("authors:author_list"))
