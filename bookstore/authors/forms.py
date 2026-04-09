@@ -22,4 +22,20 @@ class AuthorForm(forms.ModelForm):
                     "placeholder": "Write a short author bio",
                 }
             ),
+            "gender": forms.Select(),
+        }
+        error_messages = {
+            "name": {
+                "required": "Name is required.",
+            },
+            "email": {
+                "required": "Email is required.",
+                "invalid": "Enter a valid email address.",
+            },
+            "bio": {
+                "required": "Bio is required.",
+            },
+            "gender": {
+                "required": "Gender is required.",
+            },
         }
