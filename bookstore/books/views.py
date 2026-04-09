@@ -62,6 +62,7 @@ def book_edit(request, id):
 
             try:
                 book.save()
+                book.authors.set(form.cleaned_data["authors"])
             except IntegrityError:
                 form.add_error("title", "A book with this title already exists.")
                 return render(request, "books/edit.html", {"form": form, "book": book})
@@ -72,6 +73,7 @@ def book_edit(request, id):
             initial={
                 "title": book.title,
                 "brief": book.brief,
+                "authors": book.authors.all(),
                 "no_of_page": book.no_of_page,
                 "price": book.price,
             },

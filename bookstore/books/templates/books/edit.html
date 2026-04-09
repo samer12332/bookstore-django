@@ -79,6 +79,27 @@
             {% endif %}
         </div>
 
+        <div>
+            <p class="mb-2 block text-sm font-semibold text-slate-700">Authors</p>
+            {% if form.authors.field.queryset %}
+                <div class="space-y-2 rounded-xl border border-slate-300 bg-white p-3">
+                    {% for checkbox in form.authors %}
+                        <label class="flex items-center gap-2 text-sm text-slate-700">
+                            {{ checkbox.tag }}
+                            <span>{{ checkbox.choice_label }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-600">
+                    No authors available yet. You can still update the book and link authors later.
+                </p>
+            {% endif %}
+            {% if form.authors.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ form.authors.errors.0 }}</p>
+            {% endif %}
+        </div>
+
         <div class="grid gap-5 sm:grid-cols-2">
             <div>
                 <label for="{{ form.no_of_page.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">Pages</label>
