@@ -3,10 +3,9 @@ from django.core.validators import MinLengthValidator
 
 
 class Author(models.Model):
-    GENDER_CHOICES = [
-        ("male", "Male"),
-        ("female", "Female"),
-    ]
+    class Gender(models.TextChoices):
+        MALE = "male", "Male"
+        FEMALE = "female", "Female"
 
     name = models.CharField(
         max_length=100,
@@ -26,7 +25,7 @@ class Author(models.Model):
     )
     gender = models.CharField(
         max_length=10,
-        choices=GENDER_CHOICES,
+        choices=Gender.choices,
         blank=False,
         null=False,
     )
