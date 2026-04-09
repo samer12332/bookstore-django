@@ -10,22 +10,16 @@ from .models import Author
 class AuthorListView(View):
     template_name = "authors/index.html"
 
-    def get_queryset(self):
-        return Author.objects.all().prefetch_related("books").order_by("-created_at")
-
     def get(self, request):
-        authors = self.get_queryset()
+        authors = Author.objects.all().order_by("-created_at")
         return render(request, self.template_name, {"authors": authors})
 
 
 class AuthorDetailView(View):
     template_name = "authors/show.html"
 
-    def get_queryset(self):
-        return Author.objects.prefetch_related("books")
-
     def get(self, request, id):
-        author = get_object_or_404(self.get_queryset(), id=id)
+        author = get_object_or_404(Author, id=id)
         return render(request, self.template_name, {"author": author})
 
 
@@ -42,6 +36,26 @@ class AuthorCreateView(View):
             author = form.save()
             return HttpResponseRedirect(reverse("authors:author_detail", args=[author.id]))
         return render(request, self.template_name, {"form": form})
+
+
+class AuthorUpdateView(View):
+    template_name = "authors/edit.html"
+
+    def get_author(self, id):
+        return get_object_or_404(Author, id=id)
+
+    def get(self, request, id):
+        author = self.get_author(id)
+        form = AuthorForm(instance=author)
+        return render(request, self.template_name, {"form": form, "author": author})
+
+    def post(self, request, id):
+        author = self.get_author(id)
+        form = AuthorForm(request.POST, instance=author)
+        if form.is_valid():
+            author = form.save()
+            return HttpResponseRedirect(reverse("authors:author_detail", args=[author.id]))
+        return render(request, self.template_name, {"form": form, "author": author})
 
 
 def index(request, id=None):
