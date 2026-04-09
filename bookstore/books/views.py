@@ -30,6 +30,7 @@ def book_add(request):
             )
             try:
                 book.save()
+                book.authors.set(form.cleaned_data["authors"])
                 return redirect("books:book_detail", id=book.id)
             except IntegrityError:
                 form.add_error("title", "A book with this title already exists.")

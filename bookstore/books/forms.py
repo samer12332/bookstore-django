@@ -1,6 +1,7 @@
 from django import forms
 from django.core.validators import MinValueValidator
 
+from authors.models import Author
 from .models import Book
 
 
@@ -10,6 +11,7 @@ class BookForm(forms.Form):
         require_image = kwargs.pop("require_image", True)
         super().__init__(*args, **kwargs)
         self.fields["image"].required = require_image
+        self.fields["authors"].queryset = Author.objects.all().order_by("name")
 
     title = forms.CharField(
         max_length=255,
@@ -26,6 +28,12 @@ class BookForm(forms.Form):
     image = forms.ImageField(
         required=True,
         error_messages={"required": "Please upload a book image."},
+    )
+
+    authors = forms.ModelMultipleChoiceField(
+        queryset=Author.objects.none(),
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
     )
 
     no_of_page = forms.IntegerField(
