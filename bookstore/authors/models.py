@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.validators import MinLengthValidator
 
 
 class Author(models.Model):
@@ -7,10 +8,28 @@ class Author(models.Model):
         ("female", "Female"),
     ]
 
-    name = models.CharField(max_length=100)
-    email = models.EmailField(unique=True)
-    bio = models.TextField()
-    gender = models.CharField(max_length=10, choices=GENDER_CHOICES)
+    name = models.CharField(
+        max_length=100,
+        blank=False,
+        null=False,
+        validators=[MinLengthValidator(2)],
+    )
+    email = models.EmailField(
+        unique=True,
+        blank=False,
+        null=False,
+    )
+    bio = models.TextField(
+        blank=False,
+        null=False,
+        validators=[MinLengthValidator(10)],
+    )
+    gender = models.CharField(
+        max_length=10,
+        choices=GENDER_CHOICES,
+        blank=False,
+        null=False,
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
