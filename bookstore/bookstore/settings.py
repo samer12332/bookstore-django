@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'authors',
     'contactus',
     'aboutus',
+    'django_cleanup.apps.CleanupConfig',
 ]
 
 MIDDLEWARE = [
