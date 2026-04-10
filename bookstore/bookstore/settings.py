@@ -35,6 +35,7 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 # Application definition
 
 INSTALLED_APPS = [
+    "jazzmin",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -47,6 +48,12 @@ INSTALLED_APPS = [
     'aboutus',
     'django_cleanup.apps.CleanupConfig',
 ]
+
+JAZZMIN_SETTINGS = {
+    "site_title": "Bookstore Admin",
+    "site_header": "Bookstore Administration",
+    "site_brand": "Bookstore",
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
