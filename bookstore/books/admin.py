@@ -5,16 +5,18 @@ from .models import Book
 
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
-    list_display = ("id", "title", "image_preview", "no_of_page", "price", "created_at", "updated_at")
-    search_fields = ("title",)
-    list_filter = ("created_at", "updated_at")
+    list_display = ("id", "title", "authors_list", "image_preview", "no_of_page", "price", "created_at", "updated_at")
+    search_fields = ("title", "authors__name")
+    list_filter = ("authors", "created_at", "updated_at")
     readonly_fields = ("image_preview", "created_at", "updated_at")
+    filter_horizontal = ("authors",)
 
     fields = (
         "title",
         "brief",
         "image",
         "image_preview",
+        "authors",
         "no_of_page",
         "price",
         "created_at",
@@ -31,3 +33,8 @@ class BookAdmin(admin.ModelAdmin):
         return "No image"
 
     image_preview.short_description = "Image"
+
+    def authors_list(self, obj):
+        return ", ".join(obj.authors.values_list("name", flat=True)) or "No authors"
+
+    authors_list.short_description = "Authors"
