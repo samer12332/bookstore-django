@@ -41,16 +41,13 @@ class AuthorCreateView(View):
 class AuthorUpdateView(View):
     template_name = "authors/edit.html"
 
-    def get_author(self, id):
-        return get_object_or_404(Author, id=id)
-
     def get(self, request, id):
-        author = self.get_author(id)
+        author = get_object_or_404(Author, id=id)
         form = AuthorForm(instance=author)
         return render(request, self.template_name, {"form": form, "author": author})
 
     def post(self, request, id):
-        author = self.get_author(id)
+        author = get_object_or_404(Author, id=id)
         form = AuthorForm(request.POST, instance=author)
         if form.is_valid():
             author = form.save()
@@ -61,18 +58,11 @@ class AuthorUpdateView(View):
 class AuthorDeleteView(View):
     template_name = "authors/delete.html"
 
-    def get_author(self, id):
-        return get_object_or_404(Author, id=id)
-
     def get(self, request, id):
-        author = self.get_author(id)
+        author = get_object_or_404(Author, id=id)
         return render(request, self.template_name, {"author": author})
 
     def post(self, request, id):
-        author = self.get_author(id)
+        author = get_object_or_404(Author, id=id)
         author.delete()
         return HttpResponseRedirect(reverse("authors:author_list"))
-
-
-def index(request, id=None):
-    return HttpResponseRedirect(reverse("authors:author_list"))
