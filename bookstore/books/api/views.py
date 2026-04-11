@@ -4,7 +4,7 @@ from ..models import Book
 from .serializers import BookSerializer
 
 
-class BookViewSet(viewsets.ReadOnlyModelViewSet):
+class BookViewSet(viewsets.ModelViewSet):
+    # ModelViewSet provides full CRUD actions automatically.
     queryset = Book.objects.all().order_by("-created_at")
     serializer_class = BookSerializer
-

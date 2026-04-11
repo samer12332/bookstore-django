@@ -21,6 +21,7 @@ from django.urls import include, path, re_path
 from django.views.static import serve as media_serve
 
 urlpatterns = [
+    path('api/', include('books.api.urls')),
     path('', include('books.urls')),
     path('admin/', admin.site.urls),
     path('authors/', include('authors.urls')),
